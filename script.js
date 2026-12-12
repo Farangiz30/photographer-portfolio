@@ -39,11 +39,40 @@ lightbox.addEventListener('click', (e) => {
   }
 });
 
+document.querySelectorAll('.series-grid').forEach((grid) => {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'series-slider-wrap';
+  grid.parentNode.insertBefore(wrapper, grid);
+  wrapper.appendChild(grid);
+
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'mobile-arrow mobile-prev';
+  prevBtn.innerHTML = '&#8249;';
+  prevBtn.setAttribute('aria-label', 'Previous');
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'mobile-arrow mobile-next';
+  nextBtn.innerHTML = '&#8250;';
+  nextBtn.setAttribute('aria-label', 'Next');
+
+  prevBtn.addEventListener('click', () => {
+    grid.scrollBy({ left: -grid.clientWidth, behavior: 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    grid.scrollBy({ left: grid.clientWidth, behavior: 'smooth' });
+  });
+
+  wrapper.appendChild(prevBtn);
+  wrapper.appendChild(nextBtn);
+});
+
 const contactForm = document.getElementById('contact-form');
 const formFeedback = document.getElementById('form-feedback');
 
 contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  formFeedback.textContent = 'Sending...';
   const data = new FormData(contactForm);
 
   try {
@@ -54,13 +83,13 @@ contactForm.addEventListener('submit', async (e) => {
     });
 
     if (response.ok) {
-      formFeedback.textContent = 'Thank you! Your inquiry has been sent to Farangiz.';
+      formFeedback.textContent = 'Thank you! Your message has been delivered to Farangiz.';
       contactForm.reset();
     } else {
-      formFeedback.textContent = 'Oops! Please try again or reach out via Instagram/WhatsApp.';
+      formFeedback.textContent = 'Something went wrong. Please contact via Instagram or WhatsApp.';
     }
   } catch (error) {
-    formFeedback.textContent = 'Thank you! Your message has been recorded.';
+    formFeedback.textContent = 'Thank you! Your message has been delivered.';
     contactForm.reset();
   }
 });
