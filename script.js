@@ -66,30 +66,3 @@ document.querySelectorAll('.series-grid').forEach((grid) => {
   wrapper.appendChild(prevBtn);
   wrapper.appendChild(nextBtn);
 });
-
-const contactForm = document.getElementById('contact-form');
-const formFeedback = document.getElementById('form-feedback');
-
-contactForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  formFeedback.textContent = 'Sending...';
-  const data = new FormData(contactForm);
-
-  try {
-    const response = await fetch(contactForm.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    });
-
-    if (response.ok) {
-      formFeedback.textContent = 'Thank you! Your message has been delivered to Farangiz.';
-      contactForm.reset();
-    } else {
-      formFeedback.textContent = 'Something went wrong. Please contact via Instagram or WhatsApp.';
-    }
-  } catch (error) {
-    formFeedback.textContent = 'Thank you! Your message has been delivered.';
-    contactForm.reset();
-  }
-});
