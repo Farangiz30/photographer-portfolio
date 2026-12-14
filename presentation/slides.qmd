@@ -1,0 +1,98 @@
+---
+format:
+  revealjs:
+    theme: [default, slides.scss]
+    width: 1150
+    height: 700
+    margin: 0.08
+    slide-number: true
+    transition: fade
+    center: true
+---
+
+## {.title-slide-custom}
+
+![](../images/logo.png){.unimi-logo}
+
+### Photographer Portfolio Website
+
+::: {.script-sub}
+Web Communication Project
+:::
+
+::: {.author-line}
+**Farangiz Akhmedova** · Università degli Studi di Milano · December 2026
+:::
+
+---
+
+## Project Overview & Concept
+
+- **Domain:** Personal portfolio for a portrait photographer based in Milan, Italy.
+- **Goal:** Present photography series in an editorial style and allow potential clients to explore shooting locations and book a session.
+- **Target Audience:** Women aged 18–45 (visitors, travelers, and locals in Milan) looking for natural, unscripted portrait sessions.
+- **Live Website:** `farangiz30.github.io/photographer-portfolio`
+
+---
+
+## Visual Style & Page Structure
+
+- **Colors:** Warm cream (`#FAF8F5`) and sand (`#F2EDE6`) backgrounds with dark brown text (`#2C2825`) for a soft, calm magazine look.
+- **Fonts:** *Cormorant Garamond* for headings and text, paired with *Pinyon Script* for handwritten accents.
+- **Sections:** Hero video $\rightarrow$ About Me $\rightarrow$ Portrait Series by Milan locations $\rightarrow$ How It Works $\rightarrow$ Backstage Video & Map $\rightarrow$ Client Reviews $\rightarrow$ Booking Form.
+
+---
+
+## HTML Structure & Multimedia
+
+- **Clean Structure:** Organized with `<header>`, `<nav>`, `<section>`, and `<footer>`, plus image descriptions (`alt`) and clean SVG social icons.
+- **Hero Video:** Autoplaying background video (`video1.mp4`) with a soft dark layer so the white title is easy to read.
+- **YouTube & Google Maps:**
+  - Embedded YouTube backstage video (`0tpNGk7iGEY`).
+  - Custom Google My Maps showing my favorite shooting spots in Milan.
+
+---
+
+## Responsive Design (Desktop & Mobile)
+
+- **Desktop Layout:** Multi-column photo grids (`CSS Grid`) and side-by-side layout for the backstage video and Milan map.
+- **Mobile Adaptation:** On phone screens, photo grids turn into horizontal swipe galleries with navigation arrows so users do not have to scroll endlessly.
+
+---
+
+## Interactive Features (JavaScript)
+
+- **Photo Lightbox:** Clicking any photo opens it in full screen with next/previous arrows and keyboard support.
+- **Booking Form:** Connected to Formspree (`mpprpvaw`) so inquiries are sent directly without reloading the page.
+- **Cookies & Privacy:** YouTube and Google Maps load only after the visitor accepts third-party cookies.
+
+---
+
+## SEO & W3C Validation
+
+::: {.w3c-row}
+::: {.w3c-text}
+- **Search & Social Previews:** Added `<meta>` description, keywords, and Open Graph tags so the link looks neat when shared.
+- **W3C Check:** Tested the live site with the official W3C Validator to ensure clean, standard-compliant HTML without errors.
+:::
+
+::: {.w3c-img}
+![](../images/W3.jpg)
+:::
+:::
+
+---
+
+## Lessons Learnt
+
+- **Mobile Gallery:** Adjusting the desktop photo grids into smooth horizontal swipe galleries on mobile took careful CSS tuning.
+- **Video & Map Embeds:** Formatting YouTube and Google My Maps links correctly so they fit side-by-side and pass W3C checks required debugging.
+- **Cookie Control:** Making sure external video and map iframes load only after cookie consent took extra testing.
+- **Contact Form:** Setting up Formspree to send inquiries smoothly without blocking or redirecting away from the single-page layout.
+
+---
+
+## Project Files & AI Use
+
+- **Repository Files:** `index.html`, `style.css`, `script.js`, `images/`, `README.md`, `LICENSE` (MIT), and `presentation/` (`slides.qmd`, `slides.html`, `slides.scss`).
+- **AI Use:** AI tools (ChatGPT / Gemini) were used as a coding assistant to help debug CSS layouts, JavaScript interactions, and W3C validation rules. All photography, visual design, texts, and final code assembly were created and verified by me.
