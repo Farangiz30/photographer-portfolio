@@ -1,5 +1,4 @@
 :root {
-  /* Palette */
   --color-cream: #FAF8F5;
   --color-sand: #F2EDE6;
   --color-line: #E6DFD5;
@@ -14,13 +13,11 @@
   --color-ink: #2C2825;
   --color-error: #B3261E;
 
-  /* Translucent layers */
   --color-hero-scrim: rgba(28, 24, 21, 0.48);
   --color-lightbox-scrim: rgba(25, 22, 20, 0.94);
   --shadow-soft: rgba(44, 40, 37, 0.12);
   --shadow-arrow: rgba(0, 0, 0, 0.55);
 
-  /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'Pinyon Script', cursive;
 }
@@ -634,9 +631,6 @@ h3 {
   clip-path: inset(50%);
 }
 
-
-/* Consent-gated embeds
-   ------------------------------------------------------------------------ */
 .media-box {
   position: relative;
 }
@@ -680,15 +674,11 @@ h3 {
   color: var(--color-ink);
 }
 
-/* Cookie banner secondary action
-   ------------------------------------------------------------------------ */
 .btn-quiet {
   border-color: var(--color-line-strong);
   color: var(--color-muted);
 }
 
-/* Form feedback states
-   ------------------------------------------------------------------------ */
 .form-feedback:empty {
   display: none;
 }
