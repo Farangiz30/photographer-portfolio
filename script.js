@@ -1,12 +1,3 @@
-/* =============================================================================
-   Farangiz Akhmedova — portfolio behaviour
-   1. Storage helper      2. Lightbox        3. Mobile carousels
-   4. Cookie consent      5. A/B test        6. Contact form
-   ========================================================================== */
-
-/* 1. Storage helper -------------------------------------------------------
-   localStorage throws in some private-browsing modes, so every read and
-   write goes through here and degrades to "no memory" instead of crashing. */
 const store = {
   get(key) {
     try {
@@ -19,12 +10,11 @@ const store = {
     try {
       localStorage.setItem(key, value);
     } catch (error) {
-      /* storage unavailable — the site still works, it just forgets */
+  
     }
   }
 };
 
-/* 2. Lightbox ------------------------------------------------------------- */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const lightboxClose = document.getElementById('lightbox-close');
@@ -67,9 +57,6 @@ lightbox.addEventListener('click', (e) => {
   }
 });
 
-/* 3. Mobile carousels -----------------------------------------------------
-   Below 560px the CSS turns each gallery grid into a scroll-snap strip.
-   The arrows are injected here so they never appear without working JS. */
 document.querySelectorAll('.series-grid').forEach((grid) => {
   const wrapper = document.createElement('div');
   wrapper.className = 'series-slider-wrap';
@@ -98,10 +85,6 @@ document.querySelectorAll('.series-grid').forEach((grid) => {
   wrapper.appendChild(nextBtn);
 });
 
-/* 4. Cookie consent -------------------------------------------------------
-   The YouTube and Google Maps embeds are the only things on this site that
-   set third-party cookies, so they are not loaded at all until the visitor
-   agrees. Their URLs sit in data-src and are copied into src on consent. */
 const CONSENT_KEY = 'fa-cookie-consent';
 
 const cookieBanner = document.getElementById('cookie-banner');
@@ -144,10 +127,6 @@ document.querySelectorAll('.js-enable-embeds').forEach((button) => {
   button.addEventListener('click', () => setConsent('accepted'));
 });
 
-/* 5. A/B test -------------------------------------------------------------
-   Two wordings for the booking button. A visitor is assigned a variant once
-   and keeps it, so the experience stays consistent between visits. Views and
-   submissions are counted per variant; call abReport() in the console. */
 const AB_VARIANT_KEY = 'fa-ab-variant';
 const AB_STATS_KEY = 'fa-ab-stats';
 
@@ -184,9 +163,6 @@ window.abReport = function abReport() {
   return { variant: abVariant, stats: readStats() };
 };
 
-/* 6. Contact form ---------------------------------------------------------
-   Posted to Formspree with fetch so the visitor is never navigated away.
-   Native HTML validation runs first; fetch only handles the transport. */
 const contactForm = document.getElementById('contact-form');
 const formFeedback = document.getElementById('form-feedback');
 
