@@ -59,3 +59,7 @@ shot in Milan, published with the consent of the people photographed.
 The **source code** is released under the [MIT Licence](LICENSE).
 The **photographs and video** are © 2026 Farangiz Akhmedova, all rights
 reserved, and are not covered by that licence.
+
+## AI Use
+
+AI tools (ChatGPT / Gemini) were used during development as a coding assistant to help debug responsive CSS layouts, refine JavaScript interactions, and verify W3C HTML5 validation compliance. All visual design decisions, photography, video, copywriting, and final code assembly were created and verified by Farangiz Akhmedova.
