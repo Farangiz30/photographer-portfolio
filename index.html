@@ -168,9 +168,13 @@
     <div class="media-split-grid">
       <div class="media-col">
         <h2>Backstage Video</h2>
-        <div class="media-box">
+        <div class="media-box js-embed">
+          <div class="media-placeholder">
+            <p>This video is hosted by YouTube, which sets its own cookies.</p>
+            <button type="button" class="btn-outline js-enable-embeds">Load video</button>
+          </div>
           <iframe
-            src="https://youtube.com/embed/0tpNGk7iGEY"
+            data-src="https://www.youtube-nocookie.com/embed/0tpNGk7iGEY"
             title="Backstage Video"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -181,9 +185,13 @@
 
       <div class="media-col">
         <h2>Favourite Locations</h2>
-        <div class="media-box">
+        <div class="media-box js-embed">
+          <div class="media-placeholder">
+            <p>This map is hosted by Google Maps, which sets its own cookies.</p>
+            <button type="button" class="btn-outline js-enable-embeds">Load map</button>
+          </div>
           <iframe
-            src="https://google.com/maps/d/u/0/embed?mid=14w8xVFiZB194FEmq5JB3kCQ71FkankM&ehbc=2E312F"
+            data-src="https://www.google.com/maps/d/u/0/embed?mid=14w8xVFiZB194FEmq5JB3kCQ71FkankM&amp;ehbc=2E312F"
             title="Favourite Portrait Locations in Milan"
             loading="lazy">
           </iframe>
@@ -201,16 +209,19 @@
 
     <div class="reviews-grid">
       <article class="review-card">
+        <h3 class="visually-hidden">Review from Milana</h3>
         <p class="review-quote">&ldquo;It was my very first photoshoot and I was nervous about posing, but Farangiz made me feel completely comfortable within minutes. Looking at the photos now, I truly see myself.&rdquo;</p>
         <span class="review-author">Milana</span>
       </article>
 
       <article class="review-card">
+        <h3 class="visually-hidden">Review from Anastasia</h3>
         <p class="review-quote">&ldquo;Walking through Brera with Farangiz felt like spending a quiet morning with a close friend. She catches the softest light and the most genuine expressions without anything feeling forced.&rdquo;</p>
         <span class="review-author">Anastasia</span>
       </article>
 
       <article class="review-card">
+        <h3 class="visually-hidden">Review from Elena</h3>
         <p class="review-quote">&ldquo;I wanted portraits to remember my years living in Italy, and these images exceeded everything I imagined. Warm, timeless, and full of life.&rdquo;</p>
         <span class="review-author">Elena</span>
       </article>
@@ -226,8 +237,12 @@
       <input type="text" name="name" placeholder="Your Name" required>
       <input type="tel" name="phone" placeholder="Your phone / WhatsApp" required>
       <textarea name="message" rows="4" placeholder="Tell me about the photoshoot you envision..." required></textarea>
-      <button type="submit" class="btn-outline">Send Inquiry</button>
+      <button type="submit" class="btn-outline" id="submit-btn"
+              data-variant-a="Send Inquiry"
+              data-variant-b="Check Availability">Send Inquiry</button>
     </form>
+
+    <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
 
     <div class="social-links">
       <a href="https://www.instagram.com/farang1zakh.ph/" target="_blank" rel="noopener">Instagram</a>
@@ -245,8 +260,17 @@
   <div id="lightbox" class="lightbox">
     <span id="lightbox-close" class="lightbox-close">&times;</span>
     <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#8249;</button>
-    <img id="lightbox-img" src="" alt="Full size portrait">
+    <img id="lightbox-img"
+         src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+         alt="Full size portrait">
     <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <div id="cookie-banner" class="cookie-banner" role="region"
+       aria-label="Cookie consent" hidden>
+    <p>Embedded video and maps set third-party cookies. Nothing else is tracked.</p>
+    <button type="button" id="cookie-accept" class="btn-outline">Accept</button>
+    <button type="button" id="cookie-decline" class="btn-outline btn-quiet">Decline</button>
   </div>
 
   <script src="script.js"></script>
